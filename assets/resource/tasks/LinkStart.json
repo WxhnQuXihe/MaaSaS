@@ -17,7 +17,7 @@
             "inputs": [
                 {
                     "name": "服务器名称",
-                    "default": "",
+                    "default": "盛典礼仪",
                     "pipeline_type": "string"
                 }
             ],

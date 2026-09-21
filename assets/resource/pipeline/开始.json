@@ -45,7 +45,7 @@
         "recognition": "TemplateMatch",
         "threshold": 0.7,
         "method": 5,
-        "post_delay": 1000,
+        "post_delay": 10000,
         "next": [
             "点击服务器"
         ]
@@ -53,7 +53,7 @@
     "点击服务器": {
         "action": "Click",
         "target": "寻找服务器按钮",
-        "post_delay": 1000,
+        "post_delay": 10000,
         "next": [
             "切换服务器"
         ]

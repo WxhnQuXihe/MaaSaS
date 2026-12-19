@@ -1,0 +1,294 @@
+{
+    "公会捐献_入口": {
+        "next": [
+            "公会捐献_找公会图标"
+        ],
+        "rate_limit": 200
+    },
+    "公会捐献_找公会图标": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "guild.png",
+            "guild2.png"
+        ],
+        "threshold": [
+            0.75,
+            0.75
+        ],
+        "order_by": "Score",
+        "roi": [
+            400,
+            1100,
+            320,
+            180
+        ],
+        "action": "Click",
+        "post_delay": 800,
+        "timeout": 3000,
+        "rate_limit": 200,
+        "next": [
+            "公会捐献_找公会大厅"
+        ]
+    },
+    "公会捐献_找公会大厅": {
+        "recognition": "Or",
+        "any_of": [
+            {
+                "recognition": "OCR",
+                "expected": [
+                    "公会大厅"
+                ],
+                "threshold": 0.7,
+                "roi": [
+                    180,
+                    540,
+                    360,
+                    180
+                ]
+            },
+            {
+                "recognition": "TemplateMatch",
+                "template": [
+                    "guildHall.png"
+                ],
+                "threshold": 0.7,
+                "order_by": "Score",
+                "roi": [
+                    180,
+                    540,
+                    360,
+                    180
+                ]
+            }
+        ],
+        "action": "Click",
+        "post_delay": 800,
+        "timeout": 3000,
+        "rate_limit": 200,
+        "next": [
+            "公会捐献_找公会捐赠"
+        ]
+    },
+    "公会捐献_找公会捐赠": {
+        "recognition": "Or",
+        "any_of": [
+            {
+                "recognition": "TemplateMatch",
+                "template": [
+                    "guildDonation.png"
+                ],
+                "threshold": 0.9,
+                "order_by": "Score"
+            },
+            {
+                "recognition": "OCR",
+                "expected": [
+                    "公会捐赠"
+                ],
+                "threshold": 0.8
+            }
+        ],
+        "action": "Click",
+        "post_delay": 800,
+        "timeout": 5000,
+        "rate_limit": 200,
+        "next": [
+            "公会捐献_捐赠页"
+        ]
+    },
+    "公会捐献_捐赠页": {
+        "recognition": "OCR",
+        "expected": [
+            "每日捐赠次数"
+        ],
+        "threshold": 0.7,
+        "roi": [
+            200,
+            840,
+            360,
+            100
+        ],
+        "timeout": 1000,
+        "rate_limit": 200,
+        "next": [
+            "公会捐献_检查次数"
+        ],
+        "on_error": [
+            "公会捐献_判断免费"
+        ]
+    },
+    "公会捐献_检查次数": {
+        "recognition": "OCR",
+        "expected": [
+            "每日捐赠次数[：:]\\s*3\\s*/\\s*5"
+        ],
+        "threshold": 0.7,
+        "roi": [
+            200,
+            840,
+            360,
+            100
+        ],
+        "timeout": 1000,
+        "rate_limit": 200,
+        "next": [
+            "公会捐献_退出"
+        ],
+        "on_error": [
+            "公会捐献_判断免费"
+        ]
+    },
+    "公会捐献_判断免费": {
+        "recognition": "OCR",
+        "expected": [
+            "免费捐赠"
+        ],
+        "threshold": 0.75,
+        "roi": [
+            200,
+            910,
+            400,
+            100
+        ],
+        "action": "Click",
+        "post_delay": 800,
+        "timeout": 1200,
+        "rate_limit": 200,
+        "next": [
+            "公会捐献_检查次数"
+        ],
+        "on_error": [
+            "公会捐献_判断捐赠"
+        ]
+    },
+    "公会捐献_判断捐赠": {
+        "recognition": "OCR",
+        "expected": [
+            "捐赠"
+        ],
+        "threshold": 0.75,
+        "roi": [
+            200,
+            910,
+            400,
+            100
+        ],
+        "action": "Click",
+        "post_delay": 800,
+        "timeout": 1500,
+        "rate_limit": 200,
+        "next": [
+            "公会捐献_确认捐赠"
+        ],
+        "on_error": [
+            "公会捐献_检查次数"
+        ]
+    },
+    "公会捐献_确认捐赠": {
+        "recognition": "OCR",
+        "expected": [
+            "确定"
+        ],
+        "threshold": 0.8,
+        "roi": [
+            400,
+            650,
+            260,
+            200
+        ],
+        "action": "Click",
+        "post_delay": 800,
+        "timeout": 1500,
+        "rate_limit": 200,
+        "next": [
+            "公会捐献_检查次数"
+        ],
+        "on_error": [
+            "公会捐献_判断捐赠"
+        ]
+    },
+    "公会捐献_退出": {
+        "action": "Click",
+        "target": [
+            38,
+            500,
+            1,
+            1
+        ],
+        "post_delay": 800,
+        "timeout": 3000,
+        "rate_limit": 200,
+        "next": [
+            "公会捐献_返回"
+        ]
+    },
+    "公会捐献_返回": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "back2.png"
+        ],
+        "threshold": 0.9,
+        "order_by": "Score",
+        "action": "Click",
+        "post_delay": 800,
+        "timeout": 3000,
+        "rate_limit": 200,
+        "next": [
+            "公会捐献_点主页"
+        ]
+    },
+    "公会捐献_点主页": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "home1.png",
+            "home2.png"
+        ],
+        "threshold": [
+            0.8,
+            0.8
+        ],
+        "order_by": "Score",
+        "action": "Click",
+        "post_delay": 800,
+        "timeout": 3000,
+        "rate_limit": 200,
+        "next": [
+            "公会捐献_主页确认"
+        ]
+    },
+    "公会捐献_主页确认": {
+        "recognition": "Or",
+        "any_of": [
+            {
+                "recognition": "TemplateMatch",
+                "template": [
+                    "gameHome.png"
+                ],
+                "threshold": 0.5,
+                "order_by": "Score"
+            },
+            {
+                "recognition": "OCR",
+                "expected": [
+                    "家园"
+                ],
+                "threshold": 0.7,
+                "roi": [
+                    250,
+                    1180,
+                    250,
+                    100
+                ]
+            }
+        ],
+        "timeout": 3000,
+        "rate_limit": 200,
+        "next": [
+            "公会捐献_结束"
+        ]
+    },
+    "公会捐献_结束": {
+        "recognition": "DirectHit",
+        "action": "DoNothing"
+    }
+}

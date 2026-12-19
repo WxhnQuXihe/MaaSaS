@@ -42,7 +42,9 @@
     "option": {},
     "import": [
         "./resource/tasks/LinkStart.json",
-        "./resource/tasks/领取车床.json"
+        "./resource/tasks/领取车床.json",
+        "./resource/tasks/公会捐献.json",
+        "./resource/tasks/领取邮件.json"
     ],
     "preset": [
         {

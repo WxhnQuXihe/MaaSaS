@@ -41,7 +41,8 @@
     "task": [],
     "option": {},
     "import": [
-        "./resource/tasks/LinkStart.json"
+        "./resource/tasks/LinkStart.json",
+        "./resource/tasks/领取车床.json"
     ],
     "preset": [
         {

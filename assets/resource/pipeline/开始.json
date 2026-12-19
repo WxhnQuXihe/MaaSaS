@@ -73,6 +73,48 @@
         "action": "Click",
         "threshold": 0.7,
         "post_delay": 300,
-        "repeat": 3
+        "repeat": 3,
+        "timeout": 20000,
+        "on_error": [
+            "登录完成"
+        ],
+        "next": [
+            "开屏礼包弹窗"
+        ]
+    },
+    "开屏礼包弹窗": {
+        "recognition": "Or",
+        "any_of": [
+            {
+                "recognition": "OCR",
+                "expected": [
+                    "礼包.*消失",
+                    "适度娱乐.*理性消费"
+                ],
+                "threshold": 0.3
+            },
+            {
+                "recognition": "TemplateMatch",
+                "template": "开屏礼包.png",
+                "threshold": 0.7,
+                "method": 5
+            }
+        ],
+        "action": "Click",
+        "target": [
+            336,
+            109,
+            71,
+            72
+        ],
+        "repeat": 3,
+        "repeat_delay": 300,
+        "post_delay": 1000,
+        "next": [
+            "登录完成"
+        ]
+    },
+    "登录完成": {
+        "recognition": "DirectHit"
     }
 }

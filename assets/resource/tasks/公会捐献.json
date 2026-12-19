@@ -20,7 +20,7 @@
                     "name": "捐献次数",
                     "label": "每日捐献次数",
                     "default": "3",
-                    "pipeline_type": "int",
+                    "pipeline_type": "string",
                     "verify": "^[1-5]$",
                     "pattern_msg": "请输入 1 到 5 的整数"
                 }

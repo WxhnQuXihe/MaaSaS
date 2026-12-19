@@ -1,0 +1,37 @@
+{
+    "task": [
+        {
+            "name": "公会捐献",
+            "label": "公会捐献",
+            "entry": "公会捐献_入口",
+            "description": "自动进入公会进行每日捐献（可选 1-5 次）",
+            "option": [
+                "公会捐献次数"
+            ]
+        }
+    ],
+    "option": {
+        "公会捐献次数": {
+            "type": "input",
+            "label": "每日捐献次数",
+            "description": "每日捐赠次数达到该值后退出（默认 3，最大 5）",
+            "inputs": [
+                {
+                    "name": "捐献次数",
+                    "label": "每日捐献次数",
+                    "default": "3",
+                    "pipeline_type": "string",
+                    "verify": "^[1-5]$",
+                    "pattern_msg": "请输入 1 到 5 的整数"
+                }
+            ],
+            "pipeline_override": {
+                "公会捐献_检查次数": {
+                    "expected": [
+                        "每日捐赠次数[：:]\\s*{捐献次数}\\s*/\\s*5"
+                    ]
+                }
+            }
+        }
+    }
+}
